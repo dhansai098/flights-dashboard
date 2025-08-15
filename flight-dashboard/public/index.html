@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flight Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100" onload="requireAuth()">
+  <header class="bg-white shadow">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">Flight Control</h1>
+      <div class="flex items-center gap-4">
+        <button onclick="logout()" class="px-3 py-1 border rounded-lg">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4">
+    <div class="bg-white rounded-2xl shadow p-4 md:p-6">
+      <div class="flex flex-col md:flex-row md:items-end gap-3 md:gap-4 mb-4">
+        <div class="flex-1">
+          <label class="block text-sm mb-1">Search</label>
+          <input id="searchInput" class="w-full border rounded-lg px-3 py-2" placeholder="Search by pilot, location, or start time...">
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Location</label>
+          <select id="locationSelect" class="border rounded-lg px-3 py-2 min-w-[180px]">
+            <option value="">All Locations</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Rows per page</label>
+          <select id="limitSelect" class="border rounded-lg px-3 py-2">
+            <option>5</option>
+            <option selected>10</option>
+            <option>20</option>
+          </select>
+        </div>
+        <button id="applyBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg self-start md:self-auto">Apply</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full">
+          <thead>
+            <tr class="text-left border-b">
+              <th class="py-3 px-4">Flight start time</th>
+              <th class="py-3 px-4">Total duration</th>
+              <th class="py-3 px-4">Pilot name</th>
+              <th class="py-3 px-4">Location</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="flex items-center justify-between mt-4">
+        <p class="text-sm text-gray-600">Showing <span id="from">0</span>–<span id="to">0</span> of <span id="total">0</span></p>
+        <div class="flex gap-2">
+          <button id="prevBtn" class="px-3 py-1 border rounded-lg">Prev</button>
+          <button id="nextBtn" class="px-3 py-1 border rounded-lg">Next</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
